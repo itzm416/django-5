@@ -1,0 +1,168 @@
+database
+it is a collections of data in a format that can be easily accessed
+------------------------------------------------------------
+dbms
+it is a software application used to manage our db is called dbms
+---------------------------------------------------------
+process of sql in dbms
+user->dbms(softwareapplication)->db
+------------------------------------------------
+sql is used to interract with dbms
+---------------------------------------
+types of databases
+1- relational databases -> data stored in tables
+ex- mysql, oracle, postgress
+-----------------------------------
+2- non relational database(nosql) -> data not stored in tables
+ex- mongodb
+we use sql to work with relational dbms (also RDBMS)
+---------------------------------
+what is sql?
+structured query language
+it is used to interract with RDBMS
+
+it is used to perform crud operations
+create, read, update, delete
+1-show databases;
+
+2-create databases testdb;
+create database if not exists collage;
+
+3-use testdb;
+
+4-drop database testdb;
+drop database if exists testdb;
+
+5-create table table_name (col1 datatype[type of data store] constraint[limit],col1 datatype constraint);
+6-insert into table_name (col1, col2) values (1,"abc"), (2,"abcd);
+7-show tables;
+8-create table student (
+    id INT not null, 
+    primary key (id)
+    );
+9-col1 int not null
+10-col2 int unique
+
+ex customer table with id column
+11-foreign key-create table student (
+    stu_id int,
+    foreign key (stu_id) references customer(id)
+    );
+12-salary int default 2500
+
+constraints
+[check]
+create table city (
+    id int primary key,
+    city varchar(50),
+    age int,
+    constraint age_check check (age>=18 and city="delhi")
+);
+create table student (
+    age int check (age>=18)
+)
+select distinct city from students; [distinct remove duplicate values]
+
+where
+select * from student where marks>=10;
+select * from student where marks>=10 and city="delhi";
+select * from student where city in ("delhi","faridabad");
+and or not in between all like any
+select * from student limit 10;
+select * from student where marks>=10 limit=10;
+
+order by clause
+to sort in acc or decen
+
+select * from student order by city asc;
+select * from student order by city asc limit=10;
+select * from student order by city desc;
+
+aggregate function
+count()
+max()
+min()
+sum()
+avg()
+select max(marks) from student;
+select city, avg(marks) from student group by city order by city;
+
+select customer, count(mode) from student group by mode;
+
+group by (use aggregate function)
+select city, name count(rollno) from student group by city, name;
+
+having (groups ke upar condition lanake kaam ata h)
+select count(name), city from student group by city having max(marks) > 90;
+
+general order
+
+1-select columns
+2-from table
+3-where condition
+1-2 pe condition 3-where lagata h
+
+4-group by colums
+5-having condition
+group pe condition having lagata h
+
+6-order by columns asc/desc
+
+select -> where -> group by -> having -> order by
+
+update
+update table_name set col1=val1, col2=val2 where condition;
+update table_name set grade="A" where grade="A";
+update table_name set grade="A" where marks between 80 and 90;
+update table_name set marks=marks+1;;
+
+
+
+safe mode
+set SQL_SAFE_UPDATES=0;
+
+delete
+delete from student where marks<80:
+
+create table mobile (
+    mobile_id int primary key,
+    mobile_name varchar(50),
+    customer_id int, 
+    foreign key (customer_id) references payment(cust_id)
+    on update cascade
+    on delete cascade
+);
+
+------------------------------------------------------------------
+
+datatype
+char(10) string[0-255] [d,e,l,h,i, , , , , , ] it reserve full sapse in memory 
+varchar(10) string[0-255] mostly used [d,e,l,h,i] it occupy space accoring to data
+blob[1000] string[0-65535] large object
+int
+float
+boolean-0 or 1
+
+signed and unsigned
+signed [int,float,double,tinyint] inke ander -ve and +ve number a sakte h
+unsigned [age,salary]
+
+--------------------------------------------------------
+
+DDL[data definiation language] create, alter, remove,truncate and drop
+DQL[data query language] select
+DML[data manipulation language] insert update delete
+DCL[data control language] grante and revoke permission to users
+TCL[Transation conrtol language] start transaction, commit, rollback
+
+
+primary key - it is a unique and can not be null
+foreign key - it is column that refer to the primary key
+there can be multi foreign key
+it can have duplicate and null values
+
+constraints
+sql constraint are used to specify rules for data in a table
+1-not null - columns cannot have a null value col1 int not null
+2-qnique - all values in column are different
+3-primary key-makes a column unique
